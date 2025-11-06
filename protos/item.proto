@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package example.v1;
+
+message ItemId {
+  string id = 1;
+}
+
+message Item {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+}
+
+message DeleteResponse {
+  bool success = 1;
+}
+
+service ItemService {
+  rpc CreateItem (Item) returns (Item);
+  rpc ReadItem (ItemId) returns (Item);
+  rpc UpdateItem (Item) returns (Item);
+  rpc DeleteItem (ItemId) returns (DeleteResponse);
+}
+
+

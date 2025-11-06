@@ -1,0 +1,30 @@
+{
+  "name": "playwright-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript POM demo for automationexercise.com",
+  "scripts": {
+    "preinstall": "node -v",
+    "postinstall": "npx playwright install --with-deps",
+    "test": "playwright test",
+    "test:grpc": "playwright test tests/grpcCrud.spec.ts",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "grpc:server": "node scripts/grpc-server.js",
+    "grpc:test:local": "cross-env GRPC_ENABLED=1 GRPC_ADDRESS=localhost:50051 GRPC_PROTO_PATH=protos/item.proto GRPC_PACKAGE=example.v1 GRPC_SERVICE=ItemService playwright test tests/grpcCrud.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.2",
+    "@types/pg": "^8.15.6",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.11.1",
+    "@grpc/proto-loader": "^0.7.12",
+    "cross-env": "^7.0.3",
+    "dotenv": "^17.2.3",
+    "grpc-reflection-js": "^0.3.0",
+    "pg": "^8.16.3"
+  }
+}
